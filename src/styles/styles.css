@@ -1,0 +1,405 @@
+/* =============================================
+   RESET & BASE
+   ============================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f4f8;
+  color: #333;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* =============================================
+   ANIMATIONS & KEYFRAMES
+   ============================================= */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =============================================
+   HEADER (Web Component)
+   ============================================= */
+app-header {
+  display: block;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  animation: fadeInDown 0.6s ease-out;
+}
+
+app-header h1 {
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+app-header p {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* =============================================
+   INPUT SECTION (Web Component)
+   ============================================= */
+note-input {
+  display: block;
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  animation: fadeInUp 0.6s ease-out 0.1s backwards;
+}
+
+note-input h2 {
+  margin-bottom: 16px;
+  color: #444;
+  font-size: 1.2rem;
+}
+
+.input-form input,
+.input-form textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+}
+
+.input-form input:focus,
+.input-form textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  transform: translateY(-2px);
+}
+
+.input-form textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.input-form button {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.input-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.input-form button:active {
+  transform: translateY(0);
+}
+
+/* =============================================
+   LOADING INDICATOR (Web Component)
+   ============================================= */
+loading-indicator {
+  display: block;
+  text-align: center;
+  padding: 24px;
+  color: #667eea;
+  font-weight: 600;
+  font-size: 1rem;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+loading-indicator::after {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-left: 10px;
+  border: 3px solid #667eea;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+loading-indicator.hidden {
+  display: none;
+}
+
+/* =============================================
+   NOTES LIST & GRID (Web Components)
+   ============================================= */
+#active-notes-section,
+#archived-notes-section {
+  margin-bottom: 40px;
+  animation: fadeInUp 0.6s ease-out 0.2s backwards;
+}
+
+#active-notes-section h2,
+#archived-notes-section h2 {
+  margin-bottom: 16px;
+  color: #444;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#archived-notes-section {
+  margin-top: 50px;
+  padding-top: 30px;
+  border-top: 2px dashed #ddd;
+}
+
+#archived-notes-section h2 {
+  color: #888;
+}
+
+note-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+/* =============================================
+   NOTE CARD (Web Component: note-item)
+   ============================================= */
+note-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.note-card,
+note-item {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeInUp 0.5s ease-out backwards;
+}
+
+/* Stagger animation untuk cards */
+note-item:nth-child(1) { animation-delay: 0.1s; }
+note-item:nth-child(2) { animation-delay: 0.15s; }
+note-item:nth-child(3) { animation-delay: 0.2s; }
+note-item:nth-child(4) { animation-delay: 0.25s; }
+note-item:nth-child(5) { animation-delay: 0.3s; }
+note-item:nth-child(6) { animation-delay: 0.35s; }
+note-item:nth-child(n+7) { animation-delay: 0.4s; }
+
+note-item:hover,
+.note-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+note-item.archived,
+.note-card[data-archived="true"] {
+  opacity: 0.65;
+  background: #f5f5f5;
+  border: 2px dashed #ccc;
+}
+
+note-item.archived:hover,
+.note-card[data-archived="true"]:hover {
+  opacity: 0.8;
+}
+
+/* Alternative: using .archived class */
+.note-card.archived {
+  opacity: 0.8;
+  background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+  border: 2px dashed #bbb;
+  position: relative;
+}
+
+.note-card.archived::before {
+  content: '📦 Diarsipkan';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #888;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.note-title {
+  font-size: 1.1rem;
+  color: #222;
+  margin-bottom: 6px;
+  transition: color 0.3s ease;
+}
+
+note-item:hover .note-title,
+.note-card:hover .note-title {
+  color: #667eea;
+}
+
+.note-date {
+  font-size: 0.78rem;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+.note-body {
+  font-size: 0.9rem;
+  color: #555;
+  flex-grow: 1;
+  margin-bottom: 16px;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+/* --- Tombol Aksi --- */
+.note-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+note-item:hover .note-actions,
+.note-card:hover .note-actions {
+  opacity: 1;
+}
+
+.note-actions button {
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.note-actions button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s, height 0.5s;
+}
+
+.note-actions button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-delete {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+.btn-delete:hover {
+  background-color: #c0392b;
+  transform: scale(1.05);
+}
+
+.btn-archive {
+  background-color: #667eea;
+  color: #fff;
+}
+
+.btn-archive:hover {
+  background-color: #5568d3;
+  transform: scale(1.05);
+}
+
+.note-actions button:active {
+  transform: scale(0.95);
+}
+
+/* =============================================
+   EMPTY STATE
+   ============================================= */
+.empty-message {
+  text-align: center;
+  color: #999;
+  font-size: 1rem;
+  padding: 40px 0;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+
+  #app-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+}

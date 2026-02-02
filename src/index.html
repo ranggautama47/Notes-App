@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes App</title>
+</head>
+<body>
+  <!-- App Header - Web Component -->
+  <app-header></app-header>
+
+  <!-- Main Content -->
+  <main id="app-content">
+    <!-- Note Input Form - Web Component -->
+    <note-input></note-input>
+
+    <!-- Loading Indicator - Web Component -->
+    <loading-indicator></loading-indicator>
+
+    <!-- Active Notes Section -->
+    <section id="active-notes-section">
+      <h2>📝 Catatan Aktif</h2>
+      <note-list id="active-notes-list" class="notes-grid"></note-list>
+    </section>
+
+    <!-- Archived Notes Section -->
+    <section id="archived-notes-section">
+      <h2>📦 Catatan Diarsipkan</h2>
+      <note-list id="archived-notes-list" class="notes-grid"></note-list>
+    </section>
+  </main>
+
+  <!-- Webpack akan otomatis inject script bundle.js di sini -->
+</body>
+</html>
