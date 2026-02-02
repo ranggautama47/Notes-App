@@ -4,24 +4,27 @@ A simple web-based note-taking application built with Vanilla JavaScript, Web Co
 ### 📸 Application Screenshots
 ### 🏠 Dashboard - Main Interface
 
-https://./dasboard.png
-Clean and modern interface showing the note input form and active notes section with gradient header.
-📝 Active Notes Section
+## 📸 Application Screenshots
 
-https://./menu.png
-Display of active notes with "Archive" and "Delete" buttons. Each note card has hover effects and clean typography.
-📦 Archived Notes Section
+### 🏠 **Dashboard - Main Interface**
+![Dashboard](./screenshot/dasboard.png)  
+*Clean and modern interface showing the note input form and active notes section with gradient header.*
 
-https://./menu-arsip.png
-Archived notes section with visual differentiation (dashed border, muted colors) and "Unarchive" button.
-✅ Success Notification
+### 📝 **Active Notes Section**
+![Menu](./screenshot/menu.png)  
+*Display of active notes with "Archive" and "Delete" buttons. Each note card has hover effects and clean typography.*
 
-https://./swal-success.png
-SweetAlert2 success modal confirming when a note is successfully added or archived.
-⚠️ Delete Confirmation
+### 📦 **Archived Notes Section**
+![Menu Archive](./screenshot/menu-arsip.png)  
+*Archived notes section with visual differentiation (dashed border, muted colors) and "Unarchive" button.*
 
-https://./swal-delete.png
-Warning modal with confirmation before deleting a note permanently.
+### ✅ **Success Notification**
+![Success Alert](./screenshot/swal-success.png)  
+*SweetAlert2 success modal confirming when a note is successfully added or archived.*
+
+### ⚠️ **Delete Confirmation**
+![Delete Alert](./screenshot/swal-delete.png)  
+*Warning modal with confirmation before deleting a note permanently.*
 
 📁 Project Structure
 --
