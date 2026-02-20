@@ -28,7 +28,7 @@ A simple web-based note-taking application built with Vanilla JavaScript, Web Co
 
 📁 Project Structure
 --
-
+```
 notes-app/
 
 ├── src/
@@ -75,6 +75,7 @@ configuration
 configuration
 
 └── .gitignore
+```
 
 🛠️ Technologies Used
 
